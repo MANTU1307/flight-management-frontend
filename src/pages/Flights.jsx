@@ -204,7 +204,7 @@ const Flights = () => {
             Real-time Flight Engine
           </span>
           <h1 style={{ fontSize: '2.25rem', fontWeight: 800, marginTop: '0.75rem', lineHeight: 1.2 }}>
-            Search & Book Seamless Domestic & International Flights
+            Search & Book Seamless Domestic & International <span style={{ color: '#38bdf8' }}>Flights</span>
           </h1>
           <p style={{ color: '#94a3b8', marginTop: '0.5rem', fontSize: '0.95rem' }}>
             Instant seat confirmation with secure Razorpay payment gateway integration
@@ -442,7 +442,13 @@ const Flights = () => {
           </button>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))',
+            gap: '1rem'
+          }}
+        >
           {flights.map((flight) => (
             <div
               key={flight.id}
