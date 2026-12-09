@@ -82,23 +82,12 @@ const Navbar = ({ onMenuClick }) => {
             <span style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
               Aero<span style={{ color: '#38bdf8' }}>Glide</span>
             </span>
-            <span
-              style={{
-                display: 'block',
-                fontSize: '0.625rem',
-                color: '#94a3b8',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase'
-              }}
-            >
-              Flight Management System
-            </span>
           </div>
         </Link>
         </div>
 
         {/* Navigation Links */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <Link
             to="/"
             style={{

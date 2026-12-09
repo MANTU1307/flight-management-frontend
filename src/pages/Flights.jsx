@@ -66,6 +66,14 @@ const Flights = () => {
     fetchFlights();
   }, []);
 
+  useEffect(() => {
+    setBookingFormData((prev) => ({
+      ...prev,
+      passengerName: user?.name || '',
+      passengerEmail: user?.email || ''
+    }));
+  }, [user]);
+
   const handleSearch = (e) => {
     e.preventDefault();
     fetchFlights();
@@ -172,7 +180,7 @@ const Flights = () => {
       <div
         style={{
           background:
-            'linear-gradient(90deg, rgba(15, 23, 42, 0.90) 0%, rgba(15, 23, 42, 0.65) 55%, rgba(15, 23, 42, 0.35) 100%), url("https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=1600") center/cover no-repeat',
+            'linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.55) 55%, rgba(15, 23, 42, 0.25) 100%), url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600") center/cover no-repeat',
           borderRadius: '16px',
           padding: '2.5rem 2rem',
           color: '#ffffff',
