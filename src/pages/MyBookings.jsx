@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { bookingsApi } from '../api/bookings';
+import { paymentsApi } from '../api/payments';
+import { initiateRazorpayPayment } from '../utils/razorpay';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency, formatDateTime, formatDate, formatTime } from '../utils/format';
 import Alert from '../components/Alert';
@@ -11,6 +13,36 @@ const MyBookings = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const { user } = useAuth();
+
+  const handleCompletePayment = async (booking) => {
+    try {
+      setError('');
+      const numericId = String(booking.id).replace(/\D/g, '');
+      const order = await paymentsApi.createOrder({ bookingId: Number(numericId) });
+      const razorpayOrderId = order.razorpayOrderId || order.id;
+
+      await initiateRazorpayPayment({
+        amount: booking.totalAmount,
+        orderId: razorpayOrderId,
+        customerName: booking.passengerName || user?.name,
+        customerEmail: user?.email,
+        customerPhone: booking.passengerPhone,
+        flightInfo: `${booking.flightNumber} (${booking.from} → ${booking.to})`,
+        onSuccess: async (rzpResponse) => {
+          try {
+            await paymentsApi.verifyPayment(rzpResponse);
+            setSuccess(`Payment completed! Booking ${booking.id} is now CONFIRMED.`);
+            fetchBookings();
+          } catch (err) {
+            setError('Payment verification failed: ' + err.message);
+          }
+        },
+        onFailure: (err) => setError('Payment cancelled or failed: ' + (err.message || ''))
+      });
+    } catch (err) {
+      setError('Unable to start payment: ' + err.message);
+    }
+  };
 
   const fetchBookings = async () => {
     try {
@@ -193,6 +225,15 @@ const MyBookings = () => {
                     borderTop: '1px solid #f1f5f9'
                   }}
                 >
+                  {booking.bookingStatus === 'PENDING' && (
+                    <button
+                      className="btn btn-primary btn-sm"
+                      onClick={() => handleCompletePayment(booking)}
+                    >
+                      Pay Now
+                    </button>
+                  )}
+
                   <button
                     className="btn btn-outline btn-sm"
                     onClick={() => handlePrintTicket(booking)}
