@@ -37,6 +37,7 @@ const Flights = () => {
 
   // Booking Modal State
   const [selectedFlight, setSelectedFlight] = useState(null);
+  const [detailFlight, setDetailFlight] = useState(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [bookingFormData, setBookingFormData] = useState({
     passengerName: '',
@@ -453,12 +454,25 @@ const Flights = () => {
             <div
               key={flight.id}
               className="card"
+              onClick={() => setDetailFlight(flight)}
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
                 alignItems: 'center',
-                gap: '1.5rem',
-                borderLeft: '4px solid #2563eb'
+                gap: '1.25rem',
+                borderLeft: '4px solid #2563eb',
+                cursor: 'pointer',
+                background: 'rgba(255, 255, 255, 0.92)',
+                backdropFilter: 'blur(8px)',
+                transition: 'transform 0.2s, box-shadow 0.2s'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.boxShadow = '0 12px 24px rgba(15,23,42,0.12)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '';
               }}
             >
               {/* Airline Info */}
@@ -711,6 +725,75 @@ const Flights = () => {
               </button>
             </div>
           </form>
+        )}
+      </Modal>
+
+      {/* Full Airline Flight Details Modal */}
+      <Modal
+        isOpen={!!detailFlight}
+        onClose={() => setDetailFlight(null)}
+        title={detailFlight ? `${detailFlight.airline} (${detailFlight.flightNumber})` : 'Flight Details'}
+      >
+        {detailFlight && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ background: '#eff6ff', borderRadius: '10px', padding: '1rem', border: '1px solid #bfdbfe' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
+                    {detailFlight.from} → {detailFlight.to}
+                  </div>
+                  <div style={{ fontSize: '0.85rem', color: '#475569', marginTop: '0.2rem' }}>
+                    {formatDate(detailFlight.departureTime)} • {formatTime(detailFlight.departureTime)} - {formatTime(detailFlight.arrivalTime)} ({detailFlight.duration})
+                  </div>
+                </div>
+                <span className="badge badge-success">{detailFlight.status}</span>
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', fontSize: '0.875rem' }}>
+              <div style={{ padding: '0.75rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <div style={{ color: '#64748b', fontSize: '0.75rem' }}>Aircraft</div>
+                <div style={{ fontWeight: 700 }}>{detailFlight.aircraft || 'Airbus A320neo'}</div>
+              </div>
+              <div style={{ padding: '0.75rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <div style={{ color: '#64748b', fontSize: '0.75rem' }}>Terminal & Gate</div>
+                <div style={{ fontWeight: 700 }}>{detailFlight.gate || 'T1-04'}</div>
+              </div>
+              <div style={{ padding: '0.75rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <div style={{ color: '#64748b', fontSize: '0.75rem' }}>Baggage Allowance</div>
+                <div style={{ fontWeight: 700 }}>15 kg Check-in + 7 kg Cabin</div>
+              </div>
+              <div style={{ padding: '0.75rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <div style={{ color: '#64748b', fontSize: '0.75rem' }}>In-Flight Meal</div>
+                <div style={{ fontWeight: 700 }}>Complimentary Snacks</div>
+              </div>
+              <div style={{ padding: '0.75rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <div style={{ color: '#64748b', fontSize: '0.75rem' }}>Seats Available</div>
+                <div style={{ fontWeight: 700, color: '#10b981' }}>{detailFlight.seatsAvailable} Seats Left</div>
+              </div>
+              <div style={{ padding: '0.75rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                <div style={{ color: '#64748b', fontSize: '0.75rem' }}>Cancellation</div>
+                <div style={{ fontWeight: 700 }}>Free within 24 hrs</div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #e2e8f0', paddingTop: '1rem' }}>
+              <div>
+                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Fare per passenger</div>
+                <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#2563eb' }}>{formatCurrency(detailFlight.price)}</div>
+              </div>
+              <button
+                className="btn btn-primary"
+                onClick={() => {
+                  const f = detailFlight;
+                  setDetailFlight(null);
+                  openBookingModal(f);
+                }}
+              >
+                Book This Flight →
+              </button>
+            </div>
+          </div>
         )}
       </Modal>
     </div>
