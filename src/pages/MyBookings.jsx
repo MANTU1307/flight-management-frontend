@@ -17,8 +17,7 @@ const MyBookings = () => {
   const handleCompletePayment = async (booking) => {
     try {
       setError('');
-      const numericId = String(booking.id).replace(/\D/g, '');
-      const order = await paymentsApi.createOrder({ bookingId: Number(numericId) });
+      const order = await paymentsApi.createOrder(booking.id);
       const razorpayOrderId = order.razorpayOrderId || order.id;
 
       await initiateRazorpayPayment({
