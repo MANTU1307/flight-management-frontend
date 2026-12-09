@@ -409,7 +409,132 @@ const Flights = () => {
         </div>
       </div>
 
+      {/* Popular Flight Routes (ixigo style) */}
+      <div style={{ marginBottom: '2rem' }}>
+        <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>
+          Popular Flight Routes
+        </h2>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))',
+            gap: '0.85rem'
+          }}
+        >
+          {[
+            { city: 'Mumbai', code: 'BOM', routes: 'Goa • Delhi • Bangalore • Kolkata', img: 'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?w=200' },
+            { city: 'Delhi', code: 'DEL', routes: 'Mumbai • Goa • Bangalore • Dubai', img: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=200' },
+            { city: 'Kolkata', code: 'CCU', routes: 'Mumbai • Delhi • Bangalore • Port Blair', img: 'https://images.unsplash.com/photo-1558431382-27e303142255?w=200' },
+            { city: 'Bangalore', code: 'BLR', routes: 'Mumbai • Delhi • Goa • Kolkata', img: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=200' },
+            { city: 'Goa', code: 'GOI', routes: 'Mumbai • Delhi • Bangalore • Hyderabad', img: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=200' },
+            { city: 'Hyderabad', code: 'HYD', routes: 'Mumbai • Goa • Bangalore • Delhi', img: 'https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?w=200' }
+          ].map((route) => (
+            <div
+              key={route.city}
+              onClick={() => {
+                setFilters((prev) => ({ ...prev, from: route.code, to: '' }));
+                document.getElementById('available-flights-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.85rem',
+                background: 'rgba(255, 255, 255, 0.94)',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
+                padding: '0.75rem',
+                cursor: 'pointer',
+                boxShadow: '0 2px 8px rgba(15,23,42,0.04)',
+                transition: 'transform 0.15s, border-color 0.15s'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.borderColor = '#2563eb';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.borderColor = '#e2e8f0';
+              }}
+            >
+              <img
+                src={route.img}
+                alt={route.city}
+                style={{ width: '52px', height: '52px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }}
+              />
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a' }}>{route.city} Flights</div>
+                <div style={{ fontSize: '0.78rem', color: '#2563eb', marginTop: '0.15rem' }}>To: {route.routes}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Popular Domestic Airlines */}
+      <div style={{ marginBottom: '2rem' }}>
+        <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.85rem', color: '#0f172a' }}>
+          Popular Domestic Airlines
+        </h2>
+        <div
+          style={{
+            background: 'rgba(255, 255, 255, 0.94)',
+            border: '1px solid #e2e8f0',
+            borderRadius: '12px',
+            padding: '1rem 1.25rem',
+            display: 'flex',
+            justifyContent: 'space-around',
+            flexWrap: 'wrap',
+            gap: '1rem'
+          }}
+        >
+          {[
+            { name: 'IndiGo', color: '#1e3a8a' },
+            { name: 'Air India', color: '#dc2626' },
+            { name: 'Air India Express', color: '#ea580c' },
+            { name: 'SpiceJet', color: '#b91c1c' },
+            { name: 'Vistara', color: '#6b21a8' },
+            { name: 'Akasa Air', color: '#f97316' }
+          ].map((airline) => (
+            <div
+              key={airline.name}
+              onClick={() => {
+                setFilters((prev) => ({ ...prev, airline: airline.name }));
+                document.getElementById('available-flights-section')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '0.35rem',
+                cursor: 'pointer',
+                padding: '0.35rem 0.75rem',
+                borderRadius: '8px'
+              }}
+            >
+              <div
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '8px',
+                  background: airline.color,
+                  color: '#fff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                  fontSize: '0.9rem'
+                }}
+              >
+                ✈️
+              </div>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#2563eb' }}>{airline.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div
+        id="available-flights-section"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
