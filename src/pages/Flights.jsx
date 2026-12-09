@@ -181,9 +181,8 @@ const Flights = () => {
       <div
         style={{
           background:
-            'linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 55%, rgba(15, 23, 42, 0.20) 100%), url("https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?w=1600") center/cover no-repeat',
-          borderRadius: '0',
-          margin: '-2rem -1.5rem 2rem -1.5rem',
+            'linear-gradient(90deg, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.45) 55%, rgba(15, 23, 42, 0.20) 100%), url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600") center/cover no-repeat',
+          borderRadius: '16px',
           padding: '2.5rem 2rem',
           color: '#ffffff',
           marginBottom: '2rem',
