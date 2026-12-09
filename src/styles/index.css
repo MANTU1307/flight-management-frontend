@@ -245,3 +245,24 @@ button, input, select, textarea {
   background-color: #f8fafc;
 }
 
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .main-content {
+    padding: 1rem !important;
+  }
+
+  .card {
+    padding: 1rem !important;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
