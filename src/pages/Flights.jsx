@@ -172,7 +172,7 @@ const Flights = () => {
       <div
         style={{
           background:
-            'linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 58, 138, 0.82) 100%), url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1400") center/cover no-repeat',
+            'linear-gradient(90deg, rgba(15, 23, 42, 0.90) 0%, rgba(15, 23, 42, 0.65) 55%, rgba(15, 23, 42, 0.35) 100%), url("https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=1600") center/cover no-repeat',
           borderRadius: '16px',
           padding: '2.5rem 2rem',
           color: '#ffffff',
@@ -331,6 +331,69 @@ const Flights = () => {
                   <span>{dest.tag}</span>
                   <span style={{ color: '#38bdf8', fontWeight: 700 }}>From {dest.price}</span>
                 </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Why Choose AeroGlide */}
+      <div
+        style={{
+          background: '#f8fafc',
+          borderRadius: '16px',
+          padding: '2rem 1.5rem',
+          marginBottom: '2rem',
+          border: '1px solid #e2e8f0'
+        }}
+      >
+        <h2 style={{ textAlign: 'center', fontSize: '1.35rem', fontWeight: 800, marginBottom: '1.5rem', color: '#0f172a' }}>
+          Why Choose <span style={{ color: '#2563eb' }}>AeroGlide</span>?
+        </h2>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: '1rem'
+          }}
+        >
+          {[
+            { icon: '✈️', title: 'Instant Booking', desc: 'Get confirmed tickets instantly' },
+            { icon: '🛡️', title: 'Secure Payments', desc: 'Powered by Razorpay' },
+            { icon: '🎧', title: '24/7 Support', desc: "We're here to help anytime" },
+            { icon: '⚡', title: 'Best Prices', desc: 'Fly more, spend less' }
+          ].map((item) => (
+            <div
+              key={item.title}
+              style={{
+                background: '#ffffff',
+                borderRadius: '12px',
+                padding: '1.25rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.9rem',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 2px 8px rgba(15,23,42,0.04)'
+              }}
+            >
+              <div
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '10px',
+                  background: '#eff6ff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '1.35rem',
+                  flexShrink: 0
+                }}
+              >
+                {item.icon}
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a' }}>{item.title}</div>
+                <div style={{ fontSize: '0.8rem', color: '#64748b' }}>{item.desc}</div>
               </div>
             </div>
           ))}
